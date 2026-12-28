@@ -2700,68 +2700,87 @@ gen_translate_xsr(windowstart)
 
 #undef gen_translate_xsr
 
+const XtensaOpcodeOps xtensa_ill_args = {
+    .op_flags = XTENSA_OP_ILL,
+};
+
 static const XtensaOpcodeOps core_ops[] = {
     {
         .name = "abs",
+        .prototype = "oi",
         .translate = translate_abs,
     }, {
         .name = (const char * const[]) {
             "add", "add.n", NULL,
         },
+        .prototype = "oii",
         .translate = translate_add,
         .op_flags = XTENSA_OP_NAME_ARRAY,
     }, {
         .name = (const char * const[]) {
             "addi", "addi.n", NULL,
         },
+        .prototype = "oi",
         .translate = translate_addi,
         .op_flags = XTENSA_OP_NAME_ARRAY,
     }, {
         .name = "addmi",
+        .prototype = "oi",
         .translate = translate_addi,
     }, {
         .name = "addx2",
+        .prototype = "oii",
         .translate = translate_addx,
         .par = (const uint32_t[]){1},
     }, {
         .name = "addx4",
+        .prototype = "oii",
         .translate = translate_addx,
         .par = (const uint32_t[]){2},
     }, {
         .name = "addx8",
+        .prototype = "oii",
         .translate = translate_addx,
         .par = (const uint32_t[]){3},
     }, {
         .name = "all4",
+        .prototype = "oi",
         .translate = translate_all,
         .par = (const uint32_t[]){true, 4},
     }, {
         .name = "all8",
+        .prototype = "oi",
         .translate = translate_all,
         .par = (const uint32_t[]){true, 8},
     }, {
         .name = "and",
+        .prototype = "oii",
         .translate = translate_and,
     }, {
         .name = "andb",
+        .prototype = "oii",
         .translate = translate_boolean,
         .par = (const uint32_t[]){BOOLEAN_AND},
     }, {
         .name = "andbc",
+        .prototype = "oii",
         .translate = translate_boolean,
         .par = (const uint32_t[]){BOOLEAN_ANDC},
     }, {
         .name = "any4",
+        .prototype = "oi",
         .translate = translate_all,
         .par = (const uint32_t[]){false, 4},
     }, {
         .name = "any8",
+        .prototype = "oi",
         .translate = translate_all,
         .par = (const uint32_t[]){false, 8},
     }, {
         .name = (const char * const[]) {
             "ball", "ball.w15", "ball.w18", NULL,
         },
+        .prototype = "ii",
         .translate = translate_ball,
         .par = (const uint32_t[]){TCG_COND_EQ},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2769,6 +2788,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bany", "bany.w15", "bany.w18", NULL,
         },
+        .prototype = "ii",
         .translate = translate_bany,
         .par = (const uint32_t[]){TCG_COND_NE},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2776,6 +2796,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bbc", "bbc.w15", "bbc.w18", NULL,
         },
+        .prototype = "ii",
         .translate = translate_bb,
         .par = (const uint32_t[]){TCG_COND_EQ},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2783,6 +2804,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bbci", "bbci.w15", "bbci.w18", NULL,
         },
+        .prototype = "i",
         .translate = translate_bbi,
         .par = (const uint32_t[]){TCG_COND_EQ},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2790,6 +2812,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bbs", "bbs.w15", "bbs.w18", NULL,
         },
+        .prototype = "ii",
         .translate = translate_bb,
         .par = (const uint32_t[]){TCG_COND_NE},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2797,6 +2820,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bbsi", "bbsi.w15", "bbsi.w18", NULL,
         },
+        .prototype = "i",
         .translate = translate_bbi,
         .par = (const uint32_t[]){TCG_COND_NE},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2804,6 +2828,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "beq", "beq.w15", "beq.w18", NULL,
         },
+        .prototype = "ii",
         .translate = translate_b,
         .par = (const uint32_t[]){TCG_COND_EQ},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2811,6 +2836,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "beqi", "beqi.w15", "beqi.w18", NULL,
         },
+        .prototype = "i",
         .translate = translate_bi,
         .par = (const uint32_t[]){TCG_COND_EQ},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2818,17 +2844,20 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "beqz", "beqz.n", "beqz.w15", "beqz.w18", NULL,
         },
+        .prototype = "i",
         .translate = translate_bz,
         .par = (const uint32_t[]){TCG_COND_EQ},
         .op_flags = XTENSA_OP_NAME_ARRAY,
     }, {
         .name = "bf",
+        .prototype = "i",
         .translate = translate_bp,
         .par = (const uint32_t[]){TCG_COND_EQ},
     }, {
         .name = (const char * const[]) {
             "bge", "bge.w15", "bge.w18", NULL,
         },
+        .prototype = "ii",
         .translate = translate_b,
         .par = (const uint32_t[]){TCG_COND_GE},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2836,6 +2865,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bgei", "bgei.w15", "bgei.w18", NULL,
         },
+        .prototype = "i",
         .translate = translate_bi,
         .par = (const uint32_t[]){TCG_COND_GE},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2843,6 +2873,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bgeu", "bgeu.w15", "bgeu.w18", NULL,
         },
+        .prototype = "ii",
         .translate = translate_b,
         .par = (const uint32_t[]){TCG_COND_GEU},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2850,6 +2881,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bgeui", "bgeui.w15", "bgeui.w18", NULL,
         },
+        .prototype = "i",
         .translate = translate_bi,
         .par = (const uint32_t[]){TCG_COND_GEU},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2857,6 +2889,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bgez", "bgez.w15", "bgez.w18", NULL,
         },
+        .prototype = "i",
         .translate = translate_bz,
         .par = (const uint32_t[]){TCG_COND_GE},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2864,6 +2897,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "blt", "blt.w15", "blt.w18", NULL,
         },
+        .prototype = "ii",
         .translate = translate_b,
         .par = (const uint32_t[]){TCG_COND_LT},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2871,6 +2905,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "blti", "blti.w15", "blti.w18", NULL,
         },
+        .prototype = "i",
         .translate = translate_bi,
         .par = (const uint32_t[]){TCG_COND_LT},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2878,6 +2913,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bltu", "bltu.w15", "bltu.w18", NULL,
         },
+        .prototype = "ii",
         .translate = translate_b,
         .par = (const uint32_t[]){TCG_COND_LTU},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2885,6 +2921,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bltui", "bltui.w15", "bltui.w18", NULL,
         },
+        .prototype = "i",
         .translate = translate_bi,
         .par = (const uint32_t[]){TCG_COND_LTU},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2892,6 +2929,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bltz", "bltz.w15", "bltz.w18", NULL,
         },
+        .prototype = "i",
         .translate = translate_bz,
         .par = (const uint32_t[]){TCG_COND_LT},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2899,6 +2937,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bnall", "bnall.w15", "bnall.w18", NULL,
         },
+        .prototype = "ii",
         .translate = translate_ball,
         .par = (const uint32_t[]){TCG_COND_NE},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2906,6 +2945,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bne", "bne.w15", "bne.w18", NULL,
         },
+        .prototype = "ii",
         .translate = translate_b,
         .par = (const uint32_t[]){TCG_COND_NE},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2913,6 +2953,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bnei", "bnei.w15", "bnei.w18", NULL,
         },
+        .prototype = "i",
         .translate = translate_bi,
         .par = (const uint32_t[]){TCG_COND_NE},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2920,6 +2961,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bnez", "bnez.n", "bnez.w15", "bnez.w18", NULL,
         },
+        .prototype = "i",
         .translate = translate_bz,
         .par = (const uint32_t[]){TCG_COND_NE},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2927,6 +2969,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "bnone", "bnone.w15", "bnone.w18", NULL,
         },
+        .prototype = "ii",
         .translate = translate_bany,
         .par = (const uint32_t[]){TCG_COND_EQ},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -2942,6 +2985,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_DEBUG_BREAK,
     }, {
         .name = "bt",
+        .prototype = "i",
         .translate = translate_bp,
         .par = (const uint32_t[]){TCG_COND_NE},
     }, {
@@ -2961,21 +3005,26 @@ static const XtensaOpcodeOps core_ops[] = {
         .par = (const uint32_t[]){2},
     }, {
         .name = "callx0",
+        .prototype = "i",
         .translate = translate_callx0,
     }, {
         .name = "callx12",
+        .prototype = "i",
         .translate = translate_callxw,
         .par = (const uint32_t[]){3},
     }, {
         .name = "callx4",
+        .prototype = "i",
         .translate = translate_callxw,
         .par = (const uint32_t[]){1},
     }, {
         .name = "callx8",
+        .prototype = "i",
         .translate = translate_callxw,
         .par = (const uint32_t[]){2},
     }, {
         .name = "clamps",
+        .prototype = "oi",
         .translate = translate_clamps,
     }, {
         .name = "clrb_expstate",
@@ -2985,86 +3034,111 @@ static const XtensaOpcodeOps core_ops[] = {
         .translate = translate_clrex,
     }, {
         .name = "const16",
+        .prototype = "m",
         .translate = translate_const16,
     }, {
         .name = "depbits",
+        .prototype = "im",
         .translate = translate_depbits,
     }, {
         .name = "dhi",
+        .prototype = "i",
         .translate = translate_dcache,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "dhi.b",
+        .prototype = "ii",
         .translate = translate_nop,
     }, {
         .name = "dhu",
+        .prototype = "i",
         .translate = translate_dcache,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "dhwb",
+        .prototype = "i",
         .translate = translate_dcache,
     }, {
         .name = "dhwb.b",
+        .prototype = "ii",
         .translate = translate_nop,
     }, {
         .name = "dhwbi",
+        .prototype = "i",
         .translate = translate_dcache,
     }, {
         .name = "dhwbi.b",
+        .prototype = "ii",
         .translate = translate_nop,
     }, {
         .name = "dii",
+        .prototype = "i",
         .translate = translate_nop,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "diu",
+        .prototype = "i",
         .translate = translate_nop,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "diwb",
+        .prototype = "i",
         .translate = translate_nop,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "diwbi",
+        .prototype = "i",
         .translate = translate_nop,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "diwbui.p",
+        .prototype = "m",
         .translate = translate_diwbuip,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "dpfl",
+        .prototype = "i",
         .translate = translate_dcache,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "dpfm.b",
+        .prototype = "ii",
         .translate = translate_nop,
     }, {
         .name = "dpfm.bf",
+        .prototype = "ii",
         .translate = translate_nop,
     }, {
         .name = "dpfr",
+        .prototype = "i",
         .translate = translate_nop,
     }, {
         .name = "dpfr.b",
+        .prototype = "ii",
         .translate = translate_nop,
     }, {
         .name = "dpfr.bf",
+        .prototype = "ii",
         .translate = translate_nop,
     }, {
         .name = "dpfro",
+        .prototype = "i",
         .translate = translate_nop,
     }, {
         .name = "dpfw",
+        .prototype = "i",
         .translate = translate_nop,
     }, {
         .name = "dpfw.b",
+        .prototype = "ii",
         .translate = translate_nop,
     }, {
         .name = "dpfw.bf",
+        .prototype = "ii",
         .translate = translate_nop,
     }, {
         .name = "dpfwo",
+        .prototype = "i",
         .translate = translate_nop,
     }, {
         .name = "dsync",
@@ -3084,12 +3158,14 @@ static const XtensaOpcodeOps core_ops[] = {
         .translate = translate_nop,
     }, {
         .name = "extui",
+        .prototype = "oi",
         .translate = translate_extui,
     }, {
         .name = "extw",
         .translate = translate_memw,
     }, {
         .name = "getex",
+        .prototype = "m",
         .translate = translate_getex,
     }, {
         .name = "hwwdtlba",
@@ -3099,27 +3175,33 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_ILL,
     }, {
         .name = "idtlb",
+        .prototype = "i",
         .translate = translate_itlb,
         .par = (const uint32_t[]){true},
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "ihi",
+        .prototype = "i",
         .translate = translate_icache,
     }, {
         .name = "ihu",
+        .prototype = "i",
         .translate = translate_icache,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "iii",
+        .prototype = "i",
         .translate = translate_nop,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "iitlb",
+        .prototype = "i",
         .translate = translate_itlb,
         .par = (const uint32_t[]){false},
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "iiu",
+        .prototype = "i",
         .translate = translate_nop,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
@@ -3129,9 +3211,11 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_ILL | XTENSA_OP_NAME_ARRAY,
     }, {
         .name = "ipf",
+        .prototype = "i",
         .translate = translate_nop,
     }, {
         .name = "ipfl",
+        .prototype = "i",
         .translate = translate_icache,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
@@ -3142,62 +3226,77 @@ static const XtensaOpcodeOps core_ops[] = {
         .translate = translate_j,
     }, {
         .name = "jx",
+        .prototype = "i",
         .translate = translate_jx,
     }, {
         .name = "l16si",
+        .prototype = "oi",
         .translate = translate_ldst,
         .par = (const uint32_t[]){MO_TESW, false, false},
         .op_flags = XTENSA_OP_LOAD,
     }, {
         .name = "l16ui",
+        .prototype = "oi",
         .translate = translate_ldst,
         .par = (const uint32_t[]){MO_TEUW, false, false},
         .op_flags = XTENSA_OP_LOAD,
     }, {
         .name = "l32ai",
+        .prototype = "oi",
         .translate = translate_ldst,
         .par = (const uint32_t[]){MO_TEUL | MO_ALIGN, true, false},
         .op_flags = XTENSA_OP_LOAD,
     }, {
         .name = "l32e",
+        .prototype = "oi",
         .translate = translate_l32e,
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_LOAD,
     }, {
         .name = "l32ex",
+        .prototype = "oi",
         .translate = translate_l32ex,
         .op_flags = XTENSA_OP_LOAD,
     }, {
         .name = (const char * const[]) {
             "l32i", "l32i.n", NULL,
         },
+        .prototype = "oi",
         .translate = translate_ldst,
         .par = (const uint32_t[]){MO_TEUL, false, false},
         .op_flags = XTENSA_OP_NAME_ARRAY | XTENSA_OP_LOAD,
     }, {
         .name = "l32r",
+        .prototype = "o",
         .translate = translate_l32r,
         .op_flags = XTENSA_OP_LOAD,
     }, {
         .name = "l8ui",
+        .prototype = "oi",
         .translate = translate_ldst,
         .par = (const uint32_t[]){MO_UB, false, false},
         .op_flags = XTENSA_OP_LOAD,
     }, {
         .name = "ldct",
+        .prototype = "oi",
         .translate = translate_lct,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "ldcw",
+        .prototype = "oi",
         .translate = translate_nop,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "lddec",
         .translate = translate_mac16,
+        .prototype = "_m",
+        /* arg0 is hardwired to the MR register file */
         .par = (const uint32_t[]){MAC16_NONE, 0, -4},
         .op_flags = XTENSA_OP_LOAD,
     }, {
         .name = "ldinc",
         .translate = translate_mac16,
+        .prototype = "_m",
+        /* arg0 is hardwired to the MR register file */
         .par = (const uint32_t[]){MAC16_NONE, 0, 4},
         .op_flags = XTENSA_OP_LOAD,
     }, {
@@ -3205,16 +3304,19 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_ILL,
     }, {
         .name = "lict",
+        .prototype = "oi",
         .translate = translate_lct,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "licw",
+        .prototype = "oi",
         .translate = translate_nop,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = (const char * const[]) {
             "loop", "loop.w15", NULL,
         },
+        .prototype = "i",
         .translate = translate_loop,
         .par = (const uint32_t[]){TCG_COND_NEVER},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -3222,6 +3324,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "loopgtz", "loopgtz.w15", NULL,
         },
+        .prototype = "i",
         .translate = translate_loop,
         .par = (const uint32_t[]){TCG_COND_GT},
         .op_flags = XTENSA_OP_NAME_ARRAY,
@@ -3229,341 +3332,426 @@ static const XtensaOpcodeOps core_ops[] = {
         .name = (const char * const[]) {
             "loopnez", "loopnez.w15", NULL,
         },
+        .prototype = "i",
         .translate = translate_loop,
         .par = (const uint32_t[]){TCG_COND_NE},
         .op_flags = XTENSA_OP_NAME_ARRAY,
     }, {
         .name = "max",
+        .prototype = "oii",
         .translate = translate_smax,
     }, {
         .name = "maxu",
+        .prototype = "oii",
         .translate = translate_umax,
     }, {
         .name = "memw",
         .translate = translate_memw,
     }, {
         .name = "min",
+        .prototype = "oii",
         .translate = translate_smin,
     }, {
         .name = "minu",
+        .prototype = "oii",
         .translate = translate_umin,
     }, {
         .name = (const char * const[]) {
             "mov", "mov.n", NULL,
         },
+        .prototype = "oi",
         .translate = translate_mov,
         .op_flags = XTENSA_OP_NAME_ARRAY,
     }, {
         .name = "moveqz",
+        .prototype = "mii",
         .translate = translate_movcond,
         .par = (const uint32_t[]){TCG_COND_EQ},
     }, {
         .name = "movf",
+        .prototype = "mii",
         .translate = translate_movp,
         .par = (const uint32_t[]){TCG_COND_EQ},
     }, {
         .name = "movgez",
+        .prototype = "mii",
         .translate = translate_movcond,
         .par = (const uint32_t[]){TCG_COND_GE},
     }, {
         .name = "movi",
+        .prototype = "o",
         .translate = translate_movi,
     }, {
         .name = "movi.n",
+        .prototype = "o",
         .translate = translate_movi,
     }, {
         .name = "movltz",
+        .prototype = "mii",
         .translate = translate_movcond,
         .par = (const uint32_t[]){TCG_COND_LT},
     }, {
         .name = "movnez",
+        .prototype = "mii",
         .translate = translate_movcond,
         .par = (const uint32_t[]){TCG_COND_NE},
     }, {
         .name = "movsp",
+        .prototype = "oi",
         .translate = translate_movsp,
         .op_flags = XTENSA_OP_ALLOCA,
     }, {
         .name = "movt",
+        .prototype = "mii",
         .translate = translate_movp,
         .par = (const uint32_t[]){TCG_COND_NE},
     }, {
         .name = "mul.aa.hh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_HH, 0},
     }, {
         .name = "mul.aa.hl",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_HL, 0},
     }, {
         .name = "mul.aa.lh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_LH, 0},
     }, {
         .name = "mul.aa.ll",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_LL, 0},
     }, {
         .name = "mul.ad.hh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_HH, 0},
     }, {
         .name = "mul.ad.hl",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_HL, 0},
     }, {
         .name = "mul.ad.lh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_LH, 0},
     }, {
         .name = "mul.ad.ll",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_LL, 0},
     }, {
         .name = "mul.da.hh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_HH, 0},
     }, {
         .name = "mul.da.hl",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_HL, 0},
     }, {
         .name = "mul.da.lh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_LH, 0},
     }, {
         .name = "mul.da.ll",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_LL, 0},
     }, {
         .name = "mul.dd.hh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_HH, 0},
     }, {
         .name = "mul.dd.hl",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_HL, 0},
     }, {
         .name = "mul.dd.lh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_LH, 0},
     }, {
         .name = "mul.dd.ll",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MUL, MAC16_LL, 0},
     }, {
         .name = "mul16s",
+        .prototype = "oii",
         .translate = translate_mul16,
         .par = (const uint32_t[]){true},
     }, {
         .name = "mul16u",
+        .prototype = "oii",
         .translate = translate_mul16,
         .par = (const uint32_t[]){false},
     }, {
         .name = "mula.aa.hh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HH, 0},
     }, {
         .name = "mula.aa.hl",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HL, 0},
     }, {
         .name = "mula.aa.lh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LH, 0},
     }, {
         .name = "mula.aa.ll",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LL, 0},
     }, {
         .name = "mula.ad.hh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HH, 0},
     }, {
         .name = "mula.ad.hl",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HL, 0},
     }, {
         .name = "mula.ad.lh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LH, 0},
     }, {
         .name = "mula.ad.ll",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LL, 0},
     }, {
         .name = "mula.da.hh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HH, 0},
     }, {
         .name = "mula.da.hh.lddec",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HH, -4},
     }, {
         .name = "mula.da.hh.ldinc",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HH, 4},
     }, {
         .name = "mula.da.hl",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HL, 0},
     }, {
         .name = "mula.da.hl.lddec",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HL, -4},
     }, {
         .name = "mula.da.hl.ldinc",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HL, 4},
     }, {
         .name = "mula.da.lh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LH, 0},
     }, {
         .name = "mula.da.lh.lddec",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LH, -4},
     }, {
         .name = "mula.da.lh.ldinc",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LH, 4},
     }, {
         .name = "mula.da.ll",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LL, 0},
     }, {
         .name = "mula.da.ll.lddec",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LL, -4},
     }, {
         .name = "mula.da.ll.ldinc",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LL, 4},
     }, {
         .name = "mula.dd.hh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HH, 0},
     }, {
         .name = "mula.dd.hh.lddec",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HH, -4},
     }, {
         .name = "mula.dd.hh.ldinc",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HH, 4},
     }, {
         .name = "mula.dd.hl",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HL, 0},
     }, {
         .name = "mula.dd.hl.lddec",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HL, -4},
     }, {
         .name = "mula.dd.hl.ldinc",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_HL, 4},
     }, {
         .name = "mula.dd.lh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LH, 0},
     }, {
         .name = "mula.dd.lh.lddec",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LH, -4},
     }, {
         .name = "mula.dd.lh.ldinc",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LH, 4},
     }, {
         .name = "mula.dd.ll",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LL, 0},
     }, {
         .name = "mula.dd.ll.lddec",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LL, -4},
     }, {
         .name = "mula.dd.ll.ldinc",
+        .prototype = "_mii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULA, MAC16_LL, 4},
     }, {
         .name = "mull",
+        .prototype = "oii",
         .translate = translate_mull,
     }, {
         .name = "muls.aa.hh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_HH, 0},
     }, {
         .name = "muls.aa.hl",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_HL, 0},
     }, {
         .name = "muls.aa.lh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_LH, 0},
     }, {
         .name = "muls.aa.ll",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_LL, 0},
     }, {
         .name = "muls.ad.hh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_HH, 0},
     }, {
         .name = "muls.ad.hl",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_HL, 0},
     }, {
         .name = "muls.ad.lh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_LH, 0},
     }, {
         .name = "muls.ad.ll",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_LL, 0},
     }, {
         .name = "muls.da.hh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_HH, 0},
     }, {
         .name = "muls.da.hl",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_HL, 0},
     }, {
         .name = "muls.da.lh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_LH, 0},
     }, {
         .name = "muls.da.ll",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_LL, 0},
     }, {
         .name = "muls.dd.hh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_HH, 0},
     }, {
         .name = "muls.dd.hl",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_HL, 0},
     }, {
         .name = "muls.dd.lh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_LH, 0},
     }, {
         .name = "muls.dd.ll",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_MULS, MAC16_LL, 0},
     }, {
         .name = "mulsh",
+        .prototype = "oii",
         .translate = translate_mulh,
         .par = (const uint32_t[]){true},
     }, {
         .name = "muluh",
+        .prototype = "oii",
         .translate = translate_mulh,
         .par = (const uint32_t[]){false},
     }, {
         .name = "neg",
+        .prototype = "oi",
         .translate = translate_neg,
     }, {
         .name = (const char * const[]) {
@@ -3573,23 +3761,29 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_NAME_ARRAY,
     }, {
         .name = "nsa",
+        .prototype = "oi",
         .translate = translate_nsa,
     }, {
         .name = "nsau",
+        .prototype = "oi",
         .translate = translate_nsau,
     }, {
         .name = "or",
+        .prototype = "oii",
         .translate = translate_or,
     }, {
         .name = "orb",
+        .prototype = "oii",
         .translate = translate_boolean,
         .par = (const uint32_t[]){BOOLEAN_OR},
     }, {
         .name = "orbc",
+        .prototype = "oii",
         .translate = translate_boolean,
         .par = (const uint32_t[]){BOOLEAN_ORC},
     }, {
         .name = "pdtlb",
+        .prototype = "oi",
         .translate = translate_ptlb,
         .par = (const uint32_t[]){true},
         .op_flags = XTENSA_OP_PRIVILEGED,
@@ -3610,46 +3804,56 @@ static const XtensaOpcodeOps core_ops[] = {
         .translate = translate_nop,
     }, {
         .name = "pitlb",
+        .prototype = "oi",
         .translate = translate_ptlb,
         .par = (const uint32_t[]){false},
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "pptlb",
+        .prototype = "oi",
         .translate = translate_pptlb,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "quos",
+        .prototype = "oii",
         .translate = translate_quos,
         .par = (const uint32_t[]){true},
         .op_flags = XTENSA_OP_DIVIDE_BY_ZERO,
     }, {
         .name = "quou",
+        .prototype = "oii",
         .translate = translate_quou,
         .op_flags = XTENSA_OP_DIVIDE_BY_ZERO,
     }, {
         .name = "rdtlb0",
+        .prototype = "oi",
         .translate = translate_rtlb,
         .par = (const uint32_t[]){true, 0},
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rdtlb1",
+        .prototype = "oi",
         .translate = translate_rtlb,
         .par = (const uint32_t[]){true, 1},
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "read_impwire",
+        .prototype = "o",
         .translate = translate_read_impwire,
     }, {
         .name = "rems",
+        .prototype = "oii",
         .translate = translate_quos,
         .par = (const uint32_t[]){false},
         .op_flags = XTENSA_OP_DIVIDE_BY_ZERO,
     }, {
         .name = "remu",
+        .prototype = "oii",
         .translate = translate_remu,
         .op_flags = XTENSA_OP_DIVIDE_BY_ZERO,
     }, {
         .name = "rer",
+        .prototype = "oi",
         .translate = translate_rer,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
@@ -3695,20 +3899,24 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_CHECK_INTERRUPTS,
     }, {
         .name = "ritlb0",
+        .prototype = "oi",
         .translate = translate_rtlb,
         .par = (const uint32_t[]){false, 0},
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "ritlb1",
+        .prototype = "oi",
         .translate = translate_rtlb,
         .par = (const uint32_t[]){false, 1},
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rptlb0",
+        .prototype = "oi",
         .translate = translate_rptlb0,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rptlb1",
+        .prototype = "oi",
         .translate = translate_rptlb1,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
@@ -3719,6 +3927,7 @@ static const XtensaOpcodeOps core_ops[] = {
             XTENSA_OP_SYNC_REGISTER_WINDOW,
     }, {
         .name = "rsil",
+        .prototype = "o",
         .translate = translate_rsil,
         .op_flags =
             XTENSA_OP_PRIVILEGED |
@@ -3726,16 +3935,19 @@ static const XtensaOpcodeOps core_ops[] = {
             XTENSA_OP_CHECK_INTERRUPTS,
     }, {
         .name = "rsr.176",
+        .prototype = "o",
         .translate = translate_rsr,
         .par = (const uint32_t[]){176},
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.208",
+        .prototype = "o",
         .translate = translate_rsr,
         .par = (const uint32_t[]){208},
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.acchi",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -3744,6 +3956,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "rsr.acclo",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -3752,6 +3965,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "rsr.atomctl",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -3761,6 +3975,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.br",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -3769,6 +3984,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "rsr.cacheadrdis",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -3778,6 +3994,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.cacheattr",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -3787,6 +4004,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.ccompare0",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_ccompare,
         .par = (const uint32_t[]){
@@ -3796,6 +4014,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.ccompare1",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_ccompare,
         .par = (const uint32_t[]){
@@ -3805,6 +4024,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.ccompare2",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_ccompare,
         .par = (const uint32_t[]){
@@ -3814,6 +4034,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.ccount",
+        .prototype = "o",
         .translate = translate_rsr_ccount,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -3823,16 +4044,19 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "rsr.configid0",
+        .prototype = "o",
         .translate = translate_rsr,
         .par = (const uint32_t[]){CONFIGID0},
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.configid1",
+        .prototype = "o",
         .translate = translate_rsr,
         .par = (const uint32_t[]){CONFIGID1},
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.cpenable",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -3842,6 +4066,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.dbreaka0",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_dbreak,
         .par = (const uint32_t[]){
@@ -3851,6 +4076,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.dbreaka1",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_dbreak,
         .par = (const uint32_t[]){
@@ -3860,6 +4086,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.dbreakc0",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_dbreak,
         .par = (const uint32_t[]){
@@ -3869,6 +4096,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.dbreakc1",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_dbreak,
         .par = (const uint32_t[]){
@@ -3878,6 +4106,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.ddr",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -3887,6 +4116,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.debugcause",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -3896,6 +4126,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.depc",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -3905,6 +4136,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.dtlbcfg",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -3914,6 +4146,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.epc1",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -3923,6 +4156,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.epc2",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -3932,6 +4166,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.epc3",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -3941,6 +4176,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.epc4",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -3950,6 +4186,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.epc5",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -3959,6 +4196,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.epc6",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -3968,6 +4206,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.epc7",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -3977,6 +4216,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.eps2",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -3986,6 +4226,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.eps3",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -3995,6 +4236,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.eps4",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4004,6 +4246,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.eps5",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4013,6 +4256,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.eps6",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4022,6 +4266,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.eps7",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4031,11 +4276,13 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.eraccess",
+        .prototype = "o",
         .translate = translate_rsr,
         .par = (const uint32_t[]){ERACCESS},
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.exccause",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4045,6 +4292,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.excsave1",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4054,6 +4302,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.excsave2",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4063,6 +4312,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.excsave3",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4072,6 +4322,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.excsave4",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4081,6 +4332,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.excsave5",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4090,6 +4342,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.excsave6",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4099,6 +4352,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.excsave7",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4108,6 +4362,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.excvaddr",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4117,6 +4372,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.ibreaka0",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_ibreak,
         .par = (const uint32_t[]){
@@ -4126,6 +4382,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.ibreaka1",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_ibreak,
         .par = (const uint32_t[]){
@@ -4135,6 +4392,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.ibreakenable",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4144,6 +4402,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.icount",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4153,6 +4412,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.icountlevel",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4162,6 +4422,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.intclear",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4171,6 +4432,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.intenable",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4180,6 +4442,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.interrupt",
+        .prototype = "o",
         .translate = translate_rsr_ccount,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4189,6 +4452,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "rsr.intset",
+        .prototype = "o",
         .translate = translate_rsr_ccount,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4198,6 +4462,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "rsr.itlbcfg",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4207,6 +4472,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.lbeg",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4215,6 +4481,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "rsr.lcount",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4223,6 +4490,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "rsr.lend",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4231,6 +4499,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "rsr.litbase",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4239,6 +4508,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "rsr.m0",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4247,6 +4517,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "rsr.m1",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4255,6 +4526,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "rsr.m2",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4263,6 +4535,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "rsr.m3",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4271,11 +4544,13 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "rsr.memctl",
+        .prototype = "o",
         .translate = translate_rsr,
         .par = (const uint32_t[]){MEMCTL},
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.mecr",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4285,6 +4560,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.mepc",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4294,6 +4570,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.meps",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4303,6 +4580,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.mesave",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4312,6 +4590,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.mesr",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4321,6 +4600,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.mevaddr",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4330,6 +4610,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.misc0",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4339,6 +4620,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.misc1",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4348,6 +4630,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.misc2",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4357,6 +4640,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.misc3",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4366,6 +4650,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.mpucfg",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4375,6 +4660,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.mpuenb",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4384,10 +4670,12 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.prefctl",
+        .prototype = "o",
         .translate = translate_rsr,
         .par = (const uint32_t[]){PREFCTL},
     }, {
         .name = "rsr.prid",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4397,6 +4685,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.ps",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4406,6 +4695,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.ptevaddr",
+        .prototype = "o",
         .translate = translate_rsr_ptevaddr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4415,6 +4705,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.rasid",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4424,10 +4715,12 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.sar",
+        .prototype = "o",
         .translate = translate_rsr,
         .par = (const uint32_t[]){SAR},
     }, {
         .name = "rsr.scompare1",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4436,6 +4729,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "rsr.vecbase",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4445,6 +4739,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.windowbase",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4454,6 +4749,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "rsr.windowstart",
+        .prototype = "o",
         .translate = translate_rsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4466,60 +4762,73 @@ static const XtensaOpcodeOps core_ops[] = {
         .translate = translate_nop,
     }, {
         .name = "rur.expstate",
+        .prototype = "o",
         .translate = translate_rur,
         .par = (const uint32_t[]){EXPSTATE},
     }, {
         .name = "rur.threadptr",
+        .prototype = "o",
         .translate = translate_rur,
         .par = (const uint32_t[]){THREADPTR},
     }, {
         .name = "s16i",
+        .prototype = "ii",
         .translate = translate_ldst,
         .par = (const uint32_t[]){MO_TEUW, false, true},
         .op_flags = XTENSA_OP_STORE,
     }, {
         .name = "s32c1i",
+        .prototype = "mi",
         .translate = translate_s32c1i,
         .op_flags = XTENSA_OP_LOAD | XTENSA_OP_STORE,
     }, {
         .name = "s32e",
+        .prototype = "ii",
         .translate = translate_s32e,
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_STORE,
     }, {
         .name = "s32ex",
+        .prototype = "mi",
         .translate = translate_s32ex,
         .op_flags = XTENSA_OP_LOAD | XTENSA_OP_STORE,
     }, {
         .name = (const char * const[]) {
             "s32i", "s32i.n", "s32nb", NULL,
         },
+        .prototype = "ii",
         .translate = translate_ldst,
         .par = (const uint32_t[]){MO_TEUL, false, true},
         .op_flags = XTENSA_OP_NAME_ARRAY | XTENSA_OP_STORE,
     }, {
         .name = "s32ri",
+        .prototype = "ii",
         .translate = translate_ldst,
         .par = (const uint32_t[]){MO_TEUL | MO_ALIGN, true, true},
         .op_flags = XTENSA_OP_STORE,
     }, {
         .name = "s8i",
+        .prototype = "ii",
         .translate = translate_ldst,
         .par = (const uint32_t[]){MO_UB, false, true},
         .op_flags = XTENSA_OP_STORE,
     }, {
         .name = "salt",
+        .prototype = "oii",
         .translate = translate_salt,
         .par = (const uint32_t[]){TCG_COND_LT},
     }, {
         .name = "saltu",
+        .prototype = "oii",
         .translate = translate_salt,
         .par = (const uint32_t[]){TCG_COND_LTU},
     }, {
         .name = "sdct",
+        .prototype = "ii",
         .translate = translate_nop,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "sdcw",
+        .prototype = "ii",
         .translate = translate_nop,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
@@ -4527,13 +4836,16 @@ static const XtensaOpcodeOps core_ops[] = {
         .translate = translate_setb_expstate,
     }, {
         .name = "sext",
+        .prototype = "oi",
         .translate = translate_sext,
     }, {
         .name = "sict",
+        .prototype = "ii",
         .translate = translate_nop,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "sicw",
+        .prototype = "ii",
         .translate = translate_nop,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
@@ -4543,53 +4855,68 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "sll",
+        .prototype = "oi",
         .translate = translate_sll,
     }, {
         .name = "slli",
+        .prototype = "oi",
         .translate = translate_slli,
     }, {
         .name = "sra",
+        .prototype = "oi",
         .translate = translate_sra,
     }, {
         .name = "srai",
+        .prototype = "oi",
         .translate = translate_srai,
     }, {
         .name = "src",
+        .prototype = "oii",
         .translate = translate_src,
     }, {
         .name = "srl",
+        .prototype = "oi",
         .translate = translate_srl,
     }, {
         .name = "srli",
+        .prototype = "oi",
         .translate = translate_srli,
     }, {
         .name = "ssa8b",
+        .prototype = "i",
         .translate = translate_ssa8b,
     }, {
         .name = "ssa8l",
+        .prototype = "i",
         .translate = translate_ssa8l,
     }, {
         .name = "ssai",
         .translate = translate_ssai,
     }, {
         .name = "ssl",
+        .prototype = "i",
         .translate = translate_ssl,
     }, {
         .name = "ssr",
+        .prototype = "i",
         .translate = translate_ssr,
     }, {
         .name = "sub",
+        .prototype = "oii",
         .translate = translate_sub,
     }, {
         .name = "subx2",
+        .prototype = "oii",
         .translate = translate_subx,
         .par = (const uint32_t[]){1},
     }, {
         .name = "subx4",
+        .prototype = "oii",
         .translate = translate_subx,
         .par = (const uint32_t[]){2},
     }, {
         .name = "subx8",
+        .prototype = "oii",
         .translate = translate_subx,
         .par = (const uint32_t[]){3},
     }, {
@@ -4597,18 +4924,22 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_SYSCALL,
     }, {
         .name = "umul.aa.hh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_UMUL, MAC16_HH, 0},
     }, {
         .name = "umul.aa.hl",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_UMUL, MAC16_HL, 0},
     }, {
         .name = "umul.aa.lh",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_UMUL, MAC16_LH, 0},
     }, {
         .name = "umul.aa.ll",
+        .prototype = "ii",
         .translate = translate_mac16,
         .par = (const uint32_t[]){MAC16_UMUL, MAC16_LL, 0},
     }, {
@@ -4617,24 +4948,29 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "wdtlb",
+        .prototype = "ii",
         .translate = translate_wtlb,
         .par = (const uint32_t[]){true},
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "wer",
+        .prototype = "ii",
         .translate = translate_wer,
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "witlb",
+        .prototype = "ii",
         .translate = translate_wtlb,
         .par = (const uint32_t[]){false},
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "wptlb",
+        .prototype = "ii",
         .translate = translate_wptlb,
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "wrmsk_expstate",
+        .prototype = "ii",
         .translate = translate_wrmsk_expstate,
     }, {
         .name = "wsr.176",
@@ -4644,6 +4980,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_ILL,
     }, {
         .name = "wsr.acchi",
+        .prototype = "i",
         .translate = translate_wsr_acchi,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4652,6 +4989,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "wsr.acclo",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4660,6 +4998,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "wsr.atomctl",
+        .prototype = "i",
         .translate = translate_wsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4670,6 +5009,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.br",
+        .prototype = "i",
         .translate = translate_wsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4679,6 +5019,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "wsr.cacheadrdis",
+        .prototype = "i",
         .translate = translate_wsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4689,6 +5030,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.cacheattr",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4698,6 +5040,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.ccompare0",
+        .prototype = "i",
         .translate = translate_wsr_ccompare,
         .test_exceptions = test_exceptions_ccompare,
         .par = (const uint32_t[]){
@@ -4707,6 +5050,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "wsr.ccompare1",
+        .prototype = "i",
         .translate = translate_wsr_ccompare,
         .test_exceptions = test_exceptions_ccompare,
         .par = (const uint32_t[]){
@@ -4716,6 +5060,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "wsr.ccompare2",
+        .prototype = "i",
         .translate = translate_wsr_ccompare,
         .test_exceptions = test_exceptions_ccompare,
         .par = (const uint32_t[]){
@@ -4725,6 +5070,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "wsr.ccount",
+        .prototype = "i",
         .translate = translate_wsr_ccount,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4740,6 +5086,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_ILL,
     }, {
         .name = "wsr.cpenable",
+        .prototype = "i",
         .translate = translate_wsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4750,6 +5097,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "wsr.dbreaka0",
+        .prototype = "i",
         .translate = translate_wsr_dbreaka,
         .test_exceptions = test_exceptions_dbreak,
         .par = (const uint32_t[]){
@@ -4759,6 +5107,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.dbreaka1",
+        .prototype = "i",
         .translate = translate_wsr_dbreaka,
         .test_exceptions = test_exceptions_dbreak,
         .par = (const uint32_t[]){
@@ -4768,6 +5117,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.dbreakc0",
+        .prototype = "i",
         .translate = translate_wsr_dbreakc,
         .test_exceptions = test_exceptions_dbreak,
         .par = (const uint32_t[]){
@@ -4777,6 +5127,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.dbreakc1",
+        .prototype = "i",
         .translate = translate_wsr_dbreakc,
         .test_exceptions = test_exceptions_dbreak,
         .par = (const uint32_t[]){
@@ -4786,6 +5137,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.ddr",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4798,6 +5150,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_ILL,
     }, {
         .name = "wsr.depc",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4807,6 +5160,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.dtlbcfg",
+        .prototype = "i",
         .translate = translate_wsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4817,6 +5171,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.epc1",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4826,6 +5181,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.epc2",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4835,6 +5191,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.epc3",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4844,6 +5201,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.epc4",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4853,6 +5211,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.epc5",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4862,6 +5221,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.epc6",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4871,6 +5231,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.epc7",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4880,6 +5241,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.eps2",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4889,6 +5251,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.eps3",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4898,6 +5261,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.eps4",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4907,6 +5271,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.eps5",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4916,6 +5281,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.eps6",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4925,6 +5291,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.eps7",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4934,6 +5301,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.eraccess",
+        .prototype = "i",
         .translate = translate_wsr_mask,
         .par = (const uint32_t[]){
             ERACCESS,
@@ -4943,6 +5311,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.exccause",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4952,6 +5321,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.excsave1",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -4961,6 +5331,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.excsave2",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4970,6 +5341,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.excsave3",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4979,6 +5351,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.excsave4",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4988,6 +5361,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.excsave5",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -4997,6 +5371,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.excsave6",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5006,6 +5381,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.excsave7",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5015,6 +5391,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.excvaddr",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5024,6 +5401,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.ibreaka0",
+        .prototype = "i",
         .translate = translate_wsr_ibreaka,
         .test_exceptions = test_exceptions_ibreak,
         .par = (const uint32_t[]){
@@ -5033,6 +5411,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "wsr.ibreaka1",
+        .prototype = "i",
         .translate = translate_wsr_ibreaka,
         .test_exceptions = test_exceptions_ibreak,
         .par = (const uint32_t[]){
@@ -5042,6 +5421,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "wsr.ibreakenable",
+        .prototype = "i",
         .translate = translate_wsr_ibreakenable,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5051,6 +5431,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "wsr.icount",
+        .prototype = "i",
         .translate = translate_wsr_icount,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5060,6 +5441,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.icountlevel",
+        .prototype = "i",
         .translate = translate_wsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5070,6 +5452,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "wsr.intclear",
+        .prototype = "i",
         .translate = translate_wsr_intclear,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5082,6 +5465,7 @@ static const XtensaOpcodeOps core_ops[] = {
             XTENSA_OP_CHECK_INTERRUPTS,
     }, {
         .name = "wsr.intenable",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5094,6 +5478,7 @@ static const XtensaOpcodeOps core_ops[] = {
             XTENSA_OP_CHECK_INTERRUPTS,
     }, {
         .name = "wsr.interrupt",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5106,6 +5491,7 @@ static const XtensaOpcodeOps core_ops[] = {
             XTENSA_OP_CHECK_INTERRUPTS,
     }, {
         .name = "wsr.intset",
+        .prototype = "i",
         .translate = translate_wsr_intset,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5118,6 +5504,7 @@ static const XtensaOpcodeOps core_ops[] = {
             XTENSA_OP_CHECK_INTERRUPTS,
     }, {
         .name = "wsr.itlbcfg",
+        .prototype = "i",
         .translate = translate_wsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5128,6 +5515,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.lbeg",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5137,6 +5525,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "wsr.lcount",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5145,6 +5534,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "wsr.lend",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5154,6 +5544,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "wsr.litbase",
+        .prototype = "i",
         .translate = translate_wsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5164,6 +5555,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "wsr.m0",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5172,6 +5564,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "wsr.m1",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5180,6 +5573,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "wsr.m2",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5188,6 +5582,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "wsr.m3",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5196,11 +5591,13 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "wsr.memctl",
+        .prototype = "i",
         .translate = translate_wsr_memctl,
         .par = (const uint32_t[]){MEMCTL},
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.mecr",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5210,6 +5607,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.mepc",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5219,6 +5617,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.meps",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5228,6 +5627,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.mesave",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5237,6 +5637,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.mesr",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5246,6 +5647,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.mevaddr",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5255,6 +5657,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.misc0",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5264,6 +5667,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.misc1",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5273,6 +5677,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.misc2",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5282,6 +5687,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.misc3",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5291,6 +5697,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.mmid",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5300,6 +5707,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.mpuenb",
+        .prototype = "i",
         .translate = translate_wsr_mpuenb,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5309,6 +5717,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "wsr.prefctl",
+        .prototype = "i",
         .translate = translate_wsr,
         .par = (const uint32_t[]){PREFCTL},
     }, {
@@ -5316,6 +5725,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_ILL,
     }, {
         .name = "wsr.ps",
+        .prototype = "i",
         .translate = translate_wsr_ps,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5328,6 +5738,7 @@ static const XtensaOpcodeOps core_ops[] = {
             XTENSA_OP_CHECK_INTERRUPTS,
     }, {
         .name = "wsr.ptevaddr",
+        .prototype = "i",
         .translate = translate_wsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5338,6 +5749,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.rasid",
+        .prototype = "i",
         .translate = translate_wsr_rasid,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5347,10 +5759,12 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "wsr.sar",
+        .prototype = "i",
         .translate = translate_wsr_sar,
         .par = (const uint32_t[]){SAR},
     }, {
         .name = "wsr.scompare1",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5359,6 +5773,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "wsr.vecbase",
+        .prototype = "i",
         .translate = translate_wsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5368,6 +5783,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "wsr.windowbase",
+        .prototype = "i",
         .translate = translate_wsr_windowbase,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5379,6 +5795,7 @@ static const XtensaOpcodeOps core_ops[] = {
             XTENSA_OP_SYNC_REGISTER_WINDOW,
     }, {
         .name = "wsr.windowstart",
+        .prototype = "i",
         .translate = translate_wsr_windowstart,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5388,17 +5805,21 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "wur.expstate",
+        .prototype = "i",
         .translate = translate_wur,
         .par = (const uint32_t[]){EXPSTATE},
     }, {
         .name = "wur.threadptr",
+        .prototype = "i",
         .translate = translate_wur,
         .par = (const uint32_t[]){THREADPTR},
     }, {
         .name = "xor",
+        .prototype = "oii",
         .translate = translate_xor,
     }, {
         .name = "xorb",
+        .prototype = "oii",
         .translate = translate_boolean,
         .par = (const uint32_t[]){BOOLEAN_XOR},
     }, {
@@ -5409,6 +5830,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_ILL,
     }, {
         .name = "xsr.acchi",
+        .prototype = "m",
         .translate = translate_xsr_acchi,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5417,6 +5839,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "xsr.acclo",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5425,6 +5848,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "xsr.atomctl",
+        .prototype = "m",
         .translate = translate_xsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5435,6 +5859,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.br",
+        .prototype = "m",
         .translate = translate_xsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5444,6 +5869,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "xsr.cacheadrdis",
+        .prototype = "m",
         .translate = translate_xsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5454,6 +5880,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.cacheattr",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5463,6 +5890,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.ccompare0",
+        .prototype = "m",
         .translate = translate_xsr_ccompare,
         .test_exceptions = test_exceptions_ccompare,
         .par = (const uint32_t[]){
@@ -5472,6 +5900,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "xsr.ccompare1",
+        .prototype = "m",
         .translate = translate_xsr_ccompare,
         .test_exceptions = test_exceptions_ccompare,
         .par = (const uint32_t[]){
@@ -5481,6 +5910,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "xsr.ccompare2",
+        .prototype = "m",
         .translate = translate_xsr_ccompare,
         .test_exceptions = test_exceptions_ccompare,
         .par = (const uint32_t[]){
@@ -5490,6 +5920,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "xsr.ccount",
+        .prototype = "m",
         .translate = translate_xsr_ccount,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5505,6 +5936,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_ILL,
     }, {
         .name = "xsr.cpenable",
+        .prototype = "m",
         .translate = translate_xsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5515,6 +5947,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "xsr.dbreaka0",
+        .prototype = "m",
         .translate = translate_xsr_dbreaka,
         .test_exceptions = test_exceptions_dbreak,
         .par = (const uint32_t[]){
@@ -5524,6 +5957,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.dbreaka1",
+        .prototype = "m",
         .translate = translate_xsr_dbreaka,
         .test_exceptions = test_exceptions_dbreak,
         .par = (const uint32_t[]){
@@ -5533,6 +5967,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.dbreakc0",
+        .prototype = "m",
         .translate = translate_xsr_dbreakc,
         .test_exceptions = test_exceptions_dbreak,
         .par = (const uint32_t[]){
@@ -5542,6 +5977,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.dbreakc1",
+        .prototype = "m",
         .translate = translate_xsr_dbreakc,
         .test_exceptions = test_exceptions_dbreak,
         .par = (const uint32_t[]){
@@ -5551,6 +5987,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.ddr",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5563,6 +6000,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_ILL,
     }, {
         .name = "xsr.depc",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5572,6 +6010,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.dtlbcfg",
+        .prototype = "m",
         .translate = translate_xsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5582,6 +6021,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.epc1",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5591,6 +6031,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.epc2",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5600,6 +6041,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.epc3",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5609,6 +6051,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.epc4",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5618,6 +6061,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.epc5",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5627,6 +6071,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.epc6",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5636,6 +6081,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.epc7",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5645,6 +6091,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.eps2",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5654,6 +6101,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.eps3",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5663,6 +6111,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.eps4",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5672,6 +6121,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.eps5",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5681,6 +6131,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.eps6",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5690,6 +6141,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.eps7",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5699,6 +6151,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.eraccess",
+        .prototype = "m",
         .translate = translate_xsr_mask,
         .par = (const uint32_t[]){
             ERACCESS,
@@ -5708,6 +6161,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.exccause",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5717,6 +6171,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.excsave1",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5726,6 +6181,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.excsave2",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5735,6 +6191,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.excsave3",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5744,6 +6201,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.excsave4",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5753,6 +6211,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.excsave5",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5762,6 +6221,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.excsave6",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5771,6 +6231,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.excsave7",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_hpi,
         .par = (const uint32_t[]){
@@ -5780,6 +6241,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.excvaddr",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5789,6 +6251,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.ibreaka0",
+        .prototype = "m",
         .translate = translate_xsr_ibreaka,
         .test_exceptions = test_exceptions_ibreak,
         .par = (const uint32_t[]){
@@ -5798,6 +6261,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "xsr.ibreaka1",
+        .prototype = "m",
         .translate = translate_xsr_ibreaka,
         .test_exceptions = test_exceptions_ibreak,
         .par = (const uint32_t[]){
@@ -5807,6 +6271,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "xsr.ibreakenable",
+        .prototype = "m",
         .translate = translate_xsr_ibreakenable,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5816,6 +6281,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_0,
     }, {
         .name = "xsr.icount",
+        .prototype = "m",
         .translate = translate_xsr_icount,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5825,6 +6291,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.icountlevel",
+        .prototype = "m",
         .translate = translate_xsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5838,6 +6305,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_ILL,
     }, {
         .name = "xsr.intenable",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5856,6 +6324,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_ILL,
     }, {
         .name = "xsr.itlbcfg",
+        .prototype = "m",
         .translate = translate_xsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5866,6 +6335,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.lbeg",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5875,6 +6345,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "xsr.lcount",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5883,6 +6354,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "xsr.lend",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5892,6 +6364,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "xsr.litbase",
+        .prototype = "m",
         .translate = translate_xsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5902,6 +6375,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "xsr.m0",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5910,6 +6384,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "xsr.m1",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5918,6 +6393,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "xsr.m2",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5926,6 +6402,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "xsr.m3",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5934,11 +6411,13 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "xsr.memctl",
+        .prototype = "m",
         .translate = translate_xsr_memctl,
         .par = (const uint32_t[]){MEMCTL},
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.mecr",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5948,6 +6427,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.mepc",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5957,6 +6437,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.meps",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5966,6 +6447,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.mesave",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5975,6 +6457,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.mesr",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5984,6 +6467,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.mevaddr",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -5993,6 +6477,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.misc0",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -6002,6 +6487,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.misc1",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -6011,6 +6497,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.misc2",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -6020,6 +6507,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.misc3",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -6029,6 +6517,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.mpuenb",
+        .prototype = "m",
         .translate = translate_xsr_mpuenb,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -6038,6 +6527,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "xsr.prefctl",
+        .prototype = "m",
         .translate = translate_xsr,
         .par = (const uint32_t[]){PREFCTL},
     }, {
@@ -6045,6 +6535,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_ILL,
     }, {
         .name = "xsr.ps",
+        .prototype = "m",
         .translate = translate_xsr_ps,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -6057,6 +6548,7 @@ static const XtensaOpcodeOps core_ops[] = {
             XTENSA_OP_CHECK_INTERRUPTS,
     }, {
         .name = "xsr.ptevaddr",
+        .prototype = "m",
         .translate = translate_xsr_mask,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -6067,6 +6559,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.rasid",
+        .prototype = "m",
         .translate = translate_xsr_rasid,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -6076,10 +6569,12 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED | XTENSA_OP_EXIT_TB_M1,
     }, {
         .name = "xsr.sar",
+        .prototype = "m",
         .translate = translate_xsr_sar,
         .par = (const uint32_t[]){SAR},
     }, {
         .name = "xsr.scompare1",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -6088,6 +6583,7 @@ static const XtensaOpcodeOps core_ops[] = {
         },
     }, {
         .name = "xsr.vecbase",
+        .prototype = "m",
         .translate = translate_xsr,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -6097,6 +6593,7 @@ static const XtensaOpcodeOps core_ops[] = {
         .op_flags = XTENSA_OP_PRIVILEGED,
     }, {
         .name = "xsr.windowbase",
+        .prototype = "m",
         .translate = translate_xsr_windowbase,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -6108,6 +6605,7 @@ static const XtensaOpcodeOps core_ops[] = {
             XTENSA_OP_SYNC_REGISTER_WINDOW,
     }, {
         .name = "xsr.windowstart",
+        .prototype = "m",
         .translate = translate_xsr_windowstart,
         .test_exceptions = test_exceptions_sr,
         .par = (const uint32_t[]){
@@ -6621,209 +7119,251 @@ static void translate_wur_fpu2k_fsr(DisasContext *dc, const OpcodeArg arg[],
 static const XtensaOpcodeOps fpu2000_ops[] = {
     {
         .name = "abs.s",
+        .prototype = "oi",
         .translate = translate_abs_s,
         .coprocessor = 0x1,
     }, {
         .name = "add.s",
+        .prototype = "oii",
         .translate = translate_fpu2k_add_s,
         .coprocessor = 0x1,
     }, {
         .name = "ceil.s",
+        .prototype = "oi",
         .translate = translate_ftoi_s,
         .par = (const uint32_t[]){float_round_up, false},
         .coprocessor = 0x1,
     }, {
         .name = "float.s",
+        .prototype = "oi",
         .translate = translate_float_s,
         .par = (const uint32_t[]){false},
         .coprocessor = 0x1,
     }, {
         .name = "floor.s",
+        .prototype = "oi",
         .translate = translate_ftoi_s,
         .par = (const uint32_t[]){float_round_down, false},
         .coprocessor = 0x1,
     }, {
         .name = "lsi",
+        .prototype = "oi",
         .translate = translate_ldsti,
         .par = (const uint32_t[]){false, false},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "lsiu",
+        .prototype = "om",
         .translate = translate_ldsti,
         .par = (const uint32_t[]){false, true},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "lsx",
+        .prototype = "oii",
         .translate = translate_ldstx,
         .par = (const uint32_t[]){false, false},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "lsxu",
+        .prototype = "omi",
         .translate = translate_ldstx,
         .par = (const uint32_t[]){false, true},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "madd.s",
+        .prototype = "mii",
         .translate = translate_fpu2k_madd_s,
         .coprocessor = 0x1,
     }, {
         .name = "mov.s",
+        .prototype = "oi",
         .translate = translate_mov_s,
         .coprocessor = 0x1,
     }, {
         .name = "moveqz.s",
+        .prototype = "mii",
         .translate = translate_movcond_s,
         .par = (const uint32_t[]){TCG_COND_EQ},
         .coprocessor = 0x1,
     }, {
         .name = "movf.s",
+        .prototype = "mii",
         .translate = translate_movp_s,
         .par = (const uint32_t[]){TCG_COND_EQ},
         .coprocessor = 0x1,
     }, {
         .name = "movgez.s",
+        .prototype = "mii",
         .translate = translate_movcond_s,
         .par = (const uint32_t[]){TCG_COND_GE},
         .coprocessor = 0x1,
     }, {
         .name = "movltz.s",
+        .prototype = "mii",
         .translate = translate_movcond_s,
         .par = (const uint32_t[]){TCG_COND_LT},
         .coprocessor = 0x1,
     }, {
         .name = "movnez.s",
+        .prototype = "mii",
         .translate = translate_movcond_s,
         .par = (const uint32_t[]){TCG_COND_NE},
         .coprocessor = 0x1,
     }, {
         .name = "movt.s",
+        .prototype = "mii",
         .translate = translate_movp_s,
         .par = (const uint32_t[]){TCG_COND_NE},
         .coprocessor = 0x1,
     }, {
         .name = "msub.s",
+        .prototype = "mii",
         .translate = translate_fpu2k_msub_s,
         .coprocessor = 0x1,
     }, {
         .name = "mul.s",
+        .prototype = "oii",
         .translate = translate_fpu2k_mul_s,
         .coprocessor = 0x1,
     }, {
         .name = "neg.s",
+        .prototype = "oi",
         .translate = translate_neg_s,
         .coprocessor = 0x1,
     }, {
         .name = "oeq.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_OEQ},
         .coprocessor = 0x1,
     }, {
         .name = "ole.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_OLE},
         .coprocessor = 0x1,
     }, {
         .name = "olt.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_OLT},
         .coprocessor = 0x1,
     }, {
         .name = "rfr",
+        .prototype = "oi",
         .translate = translate_rfr_s,
         .coprocessor = 0x1,
     }, {
         .name = "round.s",
+        .prototype = "oi",
         .translate = translate_ftoi_s,
         .par = (const uint32_t[]){float_round_nearest_even, false},
         .coprocessor = 0x1,
     }, {
         .name = "rur.fcr",
+        .prototype = "o",
         .translate = translate_rur,
         .par = (const uint32_t[]){FCR},
         .coprocessor = 0x1,
     }, {
         .name = "rur.fsr",
+        .prototype = "o",
         .translate = translate_rur,
         .par = (const uint32_t[]){FSR},
         .coprocessor = 0x1,
     }, {
         .name = "ssi",
+        .prototype = "ii",
         .translate = translate_ldsti,
         .par = (const uint32_t[]){true, false},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "ssiu",
+        .prototype = "im",
         .translate = translate_ldsti,
         .par = (const uint32_t[]){true, true},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "ssx",
+        .prototype = "iii",
         .translate = translate_ldstx,
         .par = (const uint32_t[]){true, false},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "ssxu",
+        .prototype = "imi",
         .translate = translate_ldstx,
         .par = (const uint32_t[]){true, true},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "sub.s",
+        .prototype = "oii",
         .translate = translate_fpu2k_sub_s,
         .coprocessor = 0x1,
     }, {
         .name = "trunc.s",
+        .prototype = "oi",
         .translate = translate_ftoi_s,
         .par = (const uint32_t[]){float_round_to_zero, false},
         .coprocessor = 0x1,
     }, {
         .name = "ueq.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_UEQ},
         .coprocessor = 0x1,
     }, {
         .name = "ufloat.s",
+        .prototype = "oi",
         .translate = translate_float_s,
         .par = (const uint32_t[]){true},
         .coprocessor = 0x1,
     }, {
         .name = "ule.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_ULE},
         .coprocessor = 0x1,
     }, {
         .name = "ult.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_ULT},
         .coprocessor = 0x1,
     }, {
         .name = "un.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_UN},
         .coprocessor = 0x1,
     }, {
         .name = "utrunc.s",
+        .prototype = "oi",
         .translate = translate_ftoi_s,
         .par = (const uint32_t[]){float_round_to_zero, true},
         .coprocessor = 0x1,
     }, {
         .name = "wfr",
+        .prototype = "oi",
         .translate = translate_wfr_s,
         .coprocessor = 0x1,
     }, {
         .name = "wur.fcr",
+        .prototype = "i",
         .translate = translate_wur_fpu2k_fcr,
         .par = (const uint32_t[]){FCR},
         .coprocessor = 0x1,
     }, {
         .name = "wur.fsr",
+        .prototype = "i",
         .translate = translate_wur_fpu2k_fsr,
         .par = (const uint32_t[]){FSR},
         .coprocessor = 0x1,
@@ -7133,18 +7673,22 @@ static void translate_wur_fpu_fsr(DisasContext *dc, const OpcodeArg arg[],
 static const XtensaOpcodeOps fpu_ops[] = {
     {
         .name = "abs.d",
+        .prototype = "oi",
         .translate = translate_abs_d,
         .coprocessor = 0x1,
     }, {
         .name = "abs.s",
+        .prototype = "oi",
         .translate = translate_abs_s,
         .coprocessor = 0x1,
     }, {
         .name = "add.d",
+        .prototype = "oii",
         .translate = translate_add_d,
         .coprocessor = 0x1,
     }, {
         .name = "add.s",
+        .prototype = "oii",
         .translate = translate_add_s,
         .coprocessor = 0x1,
     }, {
@@ -7157,36 +7701,44 @@ static const XtensaOpcodeOps fpu_ops[] = {
         .coprocessor = 0x1,
     }, {
         .name = "addexpm.d",
+        .prototype = "oi",
         .translate = translate_mov_s,
         .coprocessor = 0x1,
     }, {
         .name = "addexpm.s",
+        .prototype = "oi",
         .translate = translate_mov_s,
         .coprocessor = 0x1,
     }, {
         .name = "ceil.d",
+        .prototype = "oi",
         .translate = translate_ftoi_d,
         .par = (const uint32_t[]){float_round_up, false},
         .coprocessor = 0x1,
     }, {
         .name = "ceil.s",
+        .prototype = "oi",
         .translate = translate_ftoi_s,
         .par = (const uint32_t[]){float_round_up, false},
         .coprocessor = 0x1,
     }, {
         .name = "const.d",
+        .prototype = "o",
         .translate = translate_const_d,
         .coprocessor = 0x1,
     }, {
         .name = "const.s",
+        .prototype = "o",
         .translate = translate_const_s,
         .coprocessor = 0x1,
     }, {
         .name = "cvtd.s",
+        .prototype = "oi",
         .translate = translate_cvtd_s,
         .coprocessor = 0x1,
     }, {
         .name = "cvts.d",
+        .prototype = "oi",
         .translate = translate_cvts_d,
         .coprocessor = 0x1,
     }, {
@@ -7207,102 +7759,120 @@ static const XtensaOpcodeOps fpu_ops[] = {
         .coprocessor = 0x1,
     }, {
         .name = "float.d",
+        .prototype = "oi",
         .translate = translate_float_d,
         .par = (const uint32_t[]){false},
         .coprocessor = 0x1,
     }, {
         .name = "float.s",
+        .prototype = "oi",
         .translate = translate_float_s,
         .par = (const uint32_t[]){false},
         .coprocessor = 0x1,
     }, {
         .name = "floor.d",
+        .prototype = "oi",
         .translate = translate_ftoi_d,
         .par = (const uint32_t[]){float_round_down, false},
         .coprocessor = 0x1,
     }, {
         .name = "floor.s",
+        .prototype = "oi",
         .translate = translate_ftoi_s,
         .par = (const uint32_t[]){float_round_down, false},
         .coprocessor = 0x1,
     }, {
         .name = "ldi",
+        .prototype = "oi",
         .translate = translate_ldsti_d,
         .par = (const uint32_t[]){false, true, false},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "ldip",
+        .prototype = "om",
         .translate = translate_ldsti_d,
         .par = (const uint32_t[]){false, false, true},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "ldiu",
+        .prototype = "om",
         .translate = translate_ldsti_d,
         .par = (const uint32_t[]){false, true, true},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "ldx",
+        .prototype = "oii",
         .translate = translate_ldstx_d,
         .par = (const uint32_t[]){false, true, false},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "ldxp",
+        .prototype = "omi",
         .translate = translate_ldstx_d,
         .par = (const uint32_t[]){false, false, true},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "ldxu",
+        .prototype = "omi",
         .translate = translate_ldstx_d,
         .par = (const uint32_t[]){false, true, true},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "lsi",
+        .prototype = "oi",
         .translate = translate_ldsti_s,
         .par = (const uint32_t[]){false, true, false},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "lsip",
+        .prototype = "om",
         .translate = translate_ldsti_s,
         .par = (const uint32_t[]){false, false, true},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "lsiu",
+        .prototype = "om",
         .translate = translate_ldsti_s,
         .par = (const uint32_t[]){false, true, true},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "lsx",
+        .prototype = "oii",
         .translate = translate_ldstx_s,
         .par = (const uint32_t[]){false, true, false},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "lsxp",
+        .prototype = "omi",
         .translate = translate_ldstx_s,
         .par = (const uint32_t[]){false, false, true},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "lsxu",
+        .prototype = "omi",
         .translate = translate_ldstx_s,
         .par = (const uint32_t[]){false, true, true},
         .op_flags = XTENSA_OP_LOAD,
         .coprocessor = 0x1,
     }, {
         .name = "madd.d",
+        .prototype = "mii",
         .translate = translate_madd_d,
         .coprocessor = 0x1,
     }, {
         .name = "madd.s",
+        .prototype = "mii",
         .translate = translate_madd_s,
         .coprocessor = 0x1,
     }, {
@@ -7315,110 +7885,134 @@ static const XtensaOpcodeOps fpu_ops[] = {
         .coprocessor = 0x1,
     }, {
         .name = "mkdadj.d",
+        .prototype = "mi",
         .translate = translate_mkdadj_d,
         .coprocessor = 0x1,
     }, {
         .name = "mkdadj.s",
+        .prototype = "mi",
         .translate = translate_mkdadj_s,
         .coprocessor = 0x1,
     }, {
         .name = "mksadj.d",
+        .prototype = "oi",
         .translate = translate_mksadj_d,
         .coprocessor = 0x1,
     }, {
         .name = "mksadj.s",
+        .prototype = "oi",
         .translate = translate_mksadj_s,
         .coprocessor = 0x1,
     }, {
         .name = "mov.d",
+        .prototype = "oi",
         .translate = translate_mov_d,
         .coprocessor = 0x1,
     }, {
         .name = "mov.s",
+        .prototype = "oi",
         .translate = translate_mov_s,
         .coprocessor = 0x1,
     }, {
         .name = "moveqz.d",
+        .prototype = "mii",
         .translate = translate_movcond_d,
         .par = (const uint32_t[]){TCG_COND_EQ},
         .coprocessor = 0x1,
     }, {
         .name = "moveqz.s",
+        .prototype = "mii",
         .translate = translate_movcond_s,
         .par = (const uint32_t[]){TCG_COND_EQ},
         .coprocessor = 0x1,
     }, {
         .name = "movf.d",
+        .prototype = "mii",
         .translate = translate_movp_d,
         .par = (const uint32_t[]){TCG_COND_EQ},
         .coprocessor = 0x1,
     }, {
         .name = "movf.s",
+        .prototype = "mii",
         .translate = translate_movp_s,
         .par = (const uint32_t[]){TCG_COND_EQ},
         .coprocessor = 0x1,
     }, {
         .name = "movgez.d",
+        .prototype = "mii",
         .translate = translate_movcond_d,
         .par = (const uint32_t[]){TCG_COND_GE},
         .coprocessor = 0x1,
     }, {
         .name = "movgez.s",
+        .prototype = "mii",
         .translate = translate_movcond_s,
         .par = (const uint32_t[]){TCG_COND_GE},
         .coprocessor = 0x1,
     }, {
         .name = "movltz.d",
+        .prototype = "mii",
         .translate = translate_movcond_d,
         .par = (const uint32_t[]){TCG_COND_LT},
         .coprocessor = 0x1,
     }, {
         .name = "movltz.s",
+        .prototype = "mii",
         .translate = translate_movcond_s,
         .par = (const uint32_t[]){TCG_COND_LT},
         .coprocessor = 0x1,
     }, {
         .name = "movnez.d",
+        .prototype = "mii",
         .translate = translate_movcond_d,
         .par = (const uint32_t[]){TCG_COND_NE},
         .coprocessor = 0x1,
     }, {
         .name = "movnez.s",
+        .prototype = "mii",
         .translate = translate_movcond_s,
         .par = (const uint32_t[]){TCG_COND_NE},
         .coprocessor = 0x1,
     }, {
         .name = "movt.d",
+        .prototype = "mii",
         .translate = translate_movp_d,
         .par = (const uint32_t[]){TCG_COND_NE},
         .coprocessor = 0x1,
     }, {
         .name = "movt.s",
+        .prototype = "mii",
         .translate = translate_movp_s,
         .par = (const uint32_t[]){TCG_COND_NE},
         .coprocessor = 0x1,
     }, {
         .name = "msub.d",
+        .prototype = "mii",
         .translate = translate_msub_d,
         .coprocessor = 0x1,
     }, {
         .name = "msub.s",
+        .prototype = "mii",
         .translate = translate_msub_s,
         .coprocessor = 0x1,
     }, {
         .name = "mul.d",
+        .prototype = "oii",
         .translate = translate_mul_d,
         .coprocessor = 0x1,
     }, {
         .name = "mul.s",
+        .prototype = "oii",
         .translate = translate_mul_s,
         .coprocessor = 0x1,
     }, {
         .name = "neg.d",
+        .prototype = "oi",
         .translate = translate_neg_d,
         .coprocessor = 0x1,
     }, {
         .name = "neg.s",
+        .prototype = "oi",
         .translate = translate_neg_s,
         .coprocessor = 0x1,
     }, {
@@ -7431,93 +8025,111 @@ static const XtensaOpcodeOps fpu_ops[] = {
         .coprocessor = 0x1,
     }, {
         .name = "oeq.d",
+        .prototype = "oii",
         .translate = translate_compare_d,
         .par = (const uint32_t[]){COMPARE_OEQ},
         .coprocessor = 0x1,
     }, {
         .name = "oeq.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_OEQ},
         .coprocessor = 0x1,
     }, {
         .name = "ole.d",
+        .prototype = "oii",
         .translate = translate_compare_d,
         .par = (const uint32_t[]){COMPARE_OLE},
         .coprocessor = 0x1,
     }, {
         .name = "ole.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_OLE},
         .coprocessor = 0x1,
     }, {
         .name = "olt.d",
+        .prototype = "oii",
         .translate = translate_compare_d,
         .par = (const uint32_t[]){COMPARE_OLT},
         .coprocessor = 0x1,
     }, {
         .name = "olt.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_OLT},
         .coprocessor = 0x1,
     }, {
         .name = "rfr",
+        .prototype = "oi",
         .translate = translate_rfr_s,
         .coprocessor = 0x1,
     }, {
         .name = "rfrd",
+        .prototype = "oi",
         .translate = translate_rfr_d,
         .coprocessor = 0x1,
     }, {
         .name = "round.d",
+        .prototype = "oi",
         .translate = translate_ftoi_d,
         .par = (const uint32_t[]){float_round_nearest_even, false},
         .coprocessor = 0x1,
     }, {
         .name = "round.s",
+        .prototype = "oi",
         .translate = translate_ftoi_s,
         .par = (const uint32_t[]){float_round_nearest_even, false},
         .coprocessor = 0x1,
     }, {
         .name = "rur.fcr",
+        .prototype = "o",
         .translate = translate_rur,
         .par = (const uint32_t[]){FCR},
         .coprocessor = 0x1,
     }, {
         .name = "rur.fsr",
+        .prototype = "o",
         .translate = translate_rur_fpu_fsr,
         .coprocessor = 0x1,
     }, {
         .name = "sdi",
+        .prototype = "ii",
         .translate = translate_ldsti_d,
         .par = (const uint32_t[]){true, true, false},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "sdip",
+        .prototype = "im",
         .translate = translate_ldsti_d,
         .par = (const uint32_t[]){true, false, true},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "sdiu",
+        .prototype = "im",
         .translate = translate_ldsti_d,
         .par = (const uint32_t[]){true, true, true},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "sdx",
+        .prototype = "iii",
         .translate = translate_ldstx_d,
         .par = (const uint32_t[]){true, true, false},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "sdxp",
+        .prototype = "imi",
         .translate = translate_ldstx_d,
         .par = (const uint32_t[]){true, false, true},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "sdxu",
+        .prototype = "imi",
         .translate = translate_ldstx_d,
         .par = (const uint32_t[]){true, true, true},
         .op_flags = XTENSA_OP_STORE,
@@ -7532,133 +8144,159 @@ static const XtensaOpcodeOps fpu_ops[] = {
         .coprocessor = 0x1,
     }, {
         .name = "ssi",
+        .prototype = "ii",
         .translate = translate_ldsti_s,
         .par = (const uint32_t[]){true, true, false},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "ssip",
+        .prototype = "im",
         .translate = translate_ldsti_s,
         .par = (const uint32_t[]){true, false, true},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "ssiu",
+        .prototype = "im",
         .translate = translate_ldsti_s,
         .par = (const uint32_t[]){true, true, true},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "ssx",
+        .prototype = "iii",
         .translate = translate_ldstx_s,
         .par = (const uint32_t[]){true, true, false},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "ssxp",
+        .prototype = "imi",
         .translate = translate_ldstx_s,
         .par = (const uint32_t[]){true, false, true},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "ssxu",
+        .prototype = "imi",
         .translate = translate_ldstx_s,
         .par = (const uint32_t[]){true, true, true},
         .op_flags = XTENSA_OP_STORE,
         .coprocessor = 0x1,
     }, {
         .name = "sub.d",
+        .prototype = "oii",
         .translate = translate_sub_d,
         .coprocessor = 0x1,
     }, {
         .name = "sub.s",
+        .prototype = "oii",
         .translate = translate_sub_s,
         .coprocessor = 0x1,
     }, {
         .name = "trunc.d",
+        .prototype = "oi",
         .translate = translate_ftoi_d,
         .par = (const uint32_t[]){float_round_to_zero, false},
         .coprocessor = 0x1,
     }, {
         .name = "trunc.s",
+        .prototype = "oi",
         .translate = translate_ftoi_s,
         .par = (const uint32_t[]){float_round_to_zero, false},
         .coprocessor = 0x1,
     }, {
         .name = "ueq.d",
+        .prototype = "oii",
         .translate = translate_compare_d,
         .par = (const uint32_t[]){COMPARE_UEQ},
         .coprocessor = 0x1,
     }, {
         .name = "ueq.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_UEQ},
         .coprocessor = 0x1,
     }, {
         .name = "ufloat.d",
+        .prototype = "oi",
         .translate = translate_float_d,
         .par = (const uint32_t[]){true},
         .coprocessor = 0x1,
     }, {
         .name = "ufloat.s",
+        .prototype = "oi",
         .translate = translate_float_s,
         .par = (const uint32_t[]){true},
         .coprocessor = 0x1,
     }, {
         .name = "ule.d",
+        .prototype = "oii",
         .translate = translate_compare_d,
         .par = (const uint32_t[]){COMPARE_ULE},
         .coprocessor = 0x1,
     }, {
         .name = "ule.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_ULE},
         .coprocessor = 0x1,
     }, {
         .name = "ult.d",
+        .prototype = "oii",
         .translate = translate_compare_d,
         .par = (const uint32_t[]){COMPARE_ULT},
         .coprocessor = 0x1,
     }, {
         .name = "ult.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_ULT},
         .coprocessor = 0x1,
     }, {
         .name = "un.d",
+        .prototype = "oii",
         .translate = translate_compare_d,
         .par = (const uint32_t[]){COMPARE_UN},
         .coprocessor = 0x1,
     }, {
         .name = "un.s",
+        .prototype = "oii",
         .translate = translate_compare_s,
         .par = (const uint32_t[]){COMPARE_UN},
         .coprocessor = 0x1,
     }, {
         .name = "utrunc.d",
+        .prototype = "oi",
         .translate = translate_ftoi_d,
         .par = (const uint32_t[]){float_round_to_zero, true},
         .coprocessor = 0x1,
     }, {
         .name = "utrunc.s",
+        .prototype = "oi",
         .translate = translate_ftoi_s,
         .par = (const uint32_t[]){float_round_to_zero, true},
         .coprocessor = 0x1,
     }, {
         .name = "wfr",
+        .prototype = "oi",
         .translate = translate_wfr_s,
         .coprocessor = 0x1,
     }, {
         .name = "wfrd",
+        .prototype = "oii",
         .translate = translate_wfr_d,
         .coprocessor = 0x1,
     }, {
         .name = "wur.fcr",
+        .prototype = "i",
         .translate = translate_wur_fpu_fcr,
         .par = (const uint32_t[]){FCR},
         .coprocessor = 0x1,
     }, {
         .name = "wur.fsr",
+        .prototype = "i",
         .translate = translate_wur_fpu_fsr,
         .coprocessor = 0x1,
     },

@@ -129,6 +129,33 @@ static void init_libisa(XtensaConfig *config)
                     config->name, opc_name);
         }
 #endif
+        if (ops) {
+            const char *prototype = ops->prototype;
+            int opnd, vopnd, opnds;
+
+            opnds = xtensa_opcode_num_operands(config->isa, i);
+            for (opnd = vopnd = 0; prototype && *prototype && opnd < opnds; ++opnd) {
+                if (xtensa_operand_is_register(config->isa, i, opnd) &&
+                    xtensa_operand_is_visible(config->isa, i, opnd)) {
+                    char inout = xtensa_operand_inout(config->isa, i, opnd);
+                    char use = *prototype;
+
+                    if (!(inout == 'm' || use == '_' || use == inout)) {
+                        break;
+                    }
+                    ++prototype;
+                    ++vopnd;
+                }
+            }
+            if (prototype && *prototype) {
+#ifdef DEBUG
+                fprintf(stderr,
+                        "opcode translator register operands don't match for %s's opcode '%s'\n",
+                        config->name, opc_name);
+#endif
+                ops = &xtensa_ill_args;
+            }
+        }
         config->opcode_ops[i] = ops;
     }
     config->a_regfile = xtensa_regfile_lookup(config->isa, "AR");
