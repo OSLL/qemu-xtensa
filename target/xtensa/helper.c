@@ -103,7 +103,7 @@ static void init_libisa(XtensaConfig *config)
     opcodes = xtensa_isa_num_opcodes(config->isa);
     formats = xtensa_isa_num_formats(config->isa);
     regfiles = xtensa_isa_num_regfiles(config->isa);
-    config->opcode_ops = g_new(XtensaOpcodeOps *, opcodes);
+    config->opcode_ops = g_new(const XtensaOpcodeOps *, opcodes);
 
     for (i = 0; i < formats; ++i) {
         assert(xtensa_format_num_slots(config->isa, i) <= MAX_INSN_SLOTS);
@@ -111,7 +111,7 @@ static void init_libisa(XtensaConfig *config)
 
     for (i = 0; i < opcodes; ++i) {
         const char *opc_name = xtensa_opcode_name(config->isa, i);
-        XtensaOpcodeOps *ops = NULL;
+        const XtensaOpcodeOps *ops = NULL;
 
         assert(xtensa_opcode_num_operands(config->isa, i) <= MAX_OPCODE_ARGS);
         if (!config->opcode_translators) {

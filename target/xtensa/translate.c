@@ -594,7 +594,7 @@ struct opcode_arg_info {
 };
 
 struct slot_prop {
-    XtensaOpcodeOps *ops;
+    const XtensaOpcodeOps *ops;
     OpcodeArg arg[MAX_OPCODE_ARGS];
     struct opcode_arg_info in[MAX_OPCODE_ARGS];
     struct opcode_arg_info out[MAX_OPCODE_ARGS];
@@ -874,7 +874,7 @@ static void disas_xtensa_insn(CPUXtensaState *env, DisasContext *dc)
         xtensa_opcode opc;
         int opnd, vopnd, opnds;
         OpcodeArg *arg = slot_prop[slot].arg;
-        XtensaOpcodeOps *ops;
+        const XtensaOpcodeOps *ops;
 
         xtensa_format_get_slot(isa, fmt, slot, dc->insnbuf, dc->slotbuf);
         opc = xtensa_opcode_decode(isa, fmt, slot, dc->slotbuf);
@@ -1091,7 +1091,7 @@ static void disas_xtensa_insn(CPUXtensaState *env, DisasContext *dc)
 
     for (slot = 0; slot < slots; ++slot) {
         struct slot_prop *pslot = ordered[slot];
-        XtensaOpcodeOps *ops = pslot->ops;
+        const XtensaOpcodeOps *ops = pslot->ops;
 
         ops->translate(dc, pslot->arg, ops->par);
     }

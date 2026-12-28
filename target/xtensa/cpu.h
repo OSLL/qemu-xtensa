@@ -474,7 +474,7 @@ typedef struct XtensaConfig {
 
     void *isa_internal;
     xtensa_isa isa;
-    XtensaOpcodeOps **opcode_ops;
+    const XtensaOpcodeOps **opcode_ops;
     const XtensaOpcodeTranslators **opcode_translators;
     xtensa_regfile a_regfile;
     void ***regfile;
