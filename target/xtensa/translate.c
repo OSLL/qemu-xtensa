@@ -6283,8 +6283,8 @@ static void translate_compare_d(DisasContext *dc, const OpcodeArg arg[],
     TCGv_i32 set_br = tcg_temp_new_i32();
     TCGv_i32 clr_br = tcg_temp_new_i32();
 
-    tcg_gen_ori_i32(set_br, arg[0].in, 1 << arg[0].imm);
-    tcg_gen_andi_i32(clr_br, arg[0].in, ~(1 << arg[0].imm));
+    tcg_gen_ori_i32(set_br, arg[0].out, 1 << arg[0].imm);
+    tcg_gen_andi_i32(clr_br, arg[0].out, ~(1 << arg[0].imm));
 
     helper[par[0]](res, tcg_env, arg[1].in, arg[2].in);
     tcg_gen_movcond_i32(TCG_COND_NE,
@@ -6311,8 +6311,8 @@ static void translate_compare_s(DisasContext *dc, const OpcodeArg arg[],
     TCGv_i32 set_br = tcg_temp_new_i32();
     TCGv_i32 clr_br = tcg_temp_new_i32();
 
-    tcg_gen_ori_i32(set_br, arg[0].in, 1 << arg[0].imm);
-    tcg_gen_andi_i32(clr_br, arg[0].in, ~(1 << arg[0].imm));
+    tcg_gen_ori_i32(set_br, arg[0].out, 1 << arg[0].imm);
+    tcg_gen_andi_i32(clr_br, arg[0].out, ~(1 << arg[0].imm));
 
     get_f32_i2(arg, arg32, 1, 2);
     helper[par[0]](res, tcg_env, arg32[1].in, arg32[2].in);
