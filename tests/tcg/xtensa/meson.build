@@ -42,6 +42,7 @@ foreach core: cores
     'test_clamps.S': setup,
     'test_dfp0_arith.S': setup,
     'test_exclusive.S': setup,
+    'test_external_regs.S': setup,
     'test_extui.S': setup,
     'test_flix.S': setup,
     'test_fp0_arith.S': setup,
